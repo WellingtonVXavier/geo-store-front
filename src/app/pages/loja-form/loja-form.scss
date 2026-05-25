@@ -1,0 +1,41 @@
+.grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 16px;
+
+  margin-bottom: 24px;
+}
+
+#map {
+  height: 400px;
+
+  width: 100%;
+
+  border-radius: 12px;
+
+  margin-bottom: 24px;
+}
+
+.actions {
+  display: flex;
+
+  gap: 16px;
+
+  margin-top: 24px;
+}
+
+.analise-container {
+  margin-top: 24px;
+}
+
+.analise-card {
+  padding: 20px;
+}
+
+.score {
+  font-size: 48px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}

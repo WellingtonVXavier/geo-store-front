@@ -1,0 +1,177 @@
+<mat-card>
+
+  <mat-card-title>
+    Nova Loja
+  </mat-card-title>
+
+  <mat-card-content>
+
+    <form [formGroup]="form">
+
+      <div class="grid">
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>
+            Nome Loja
+          </mat-label>
+
+          <input
+            matInput
+            formControlName="nome"
+          >
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>
+            Endereço
+          </mat-label>
+
+          <input
+            matInput
+            formControlName="endereco"
+          >
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>
+            Latitude
+          </mat-label>
+
+          <input
+            matInput
+            formControlName="latitude"
+          >
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>
+            Longitude
+          </mat-label>
+
+          <input
+            matInput
+            formControlName="longitude"
+          >
+
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+
+          <mat-label>
+            KM de Análise
+          </mat-label>
+
+          <input
+            matInput
+            formControlName="raioKm"
+          >
+
+        </mat-form-field>
+
+      </div>
+
+      <div id="map"></div>
+
+      <div class="actions">
+
+        <button
+          mat-raised-button
+          color="accent"
+          type="button"
+          (click)="buscarEndereco()"
+        >
+
+          Buscar Endereço
+
+        </button>
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="button"
+          (click)="salvar()"
+          [disabled]="loading"
+        >
+
+          <span *ngIf="!loading">
+            Salvar Loja
+          </span>
+
+          @if(loading){
+            <mat-spinner diameter="24" />
+          }
+        </button>
+
+        <button
+          mat-raised-button
+          color="accent"
+          type="button"
+          (click)="analisarRegiao()"
+          [disabled]="loadingAnalise"
+        >
+        @if(!loadingAnalise){
+          <span>Analisar Região IA</span>
+        }          
+
+        @if (loadingAnalise) {
+          <mat-spinner diameter="24" />
+        }
+          
+        </button>
+
+      @if (analise) {
+        <div class="analise-container">
+
+          <mat-card class="analise-card">
+
+            <mat-card-title>
+
+              Inteligência da Região
+
+            </mat-card-title>
+
+            <mat-card-content>
+
+              <div class="score">
+
+                {{ analise.quantidadeLojasProximas }}
+
+              </div>
+
+              <mat-chip-set>
+
+                <mat-chip
+                  [color]="
+                    analise.nivelConcorrencia === 'Baixa'
+                      ? 'primary'
+                      : analise.nivelConcorrencia === 'Moderada'
+                      ? 'accent'
+                      : 'warn'
+                  "
+                  selected
+                >
+
+                  {{ analise.nivelConcorrencia }}
+
+                </mat-chip>
+
+              </mat-chip-set>
+
+              <p>{{ analise.recomendacao }}</p>
+
+              <small> Raio analisado: {{ analise.raioAnaliseKm }} KM</small>
+            </mat-card-content>
+          </mat-card>
+        </div>
+      }
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>
